@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INUNDAALERTA: Plataforma de monitoreo hidrológico, mapa interactivo con Google Maps, rutas de evacuación y reporte de inundaciones en el Perú.">
+  <title>INUNDAALERTA | Sistema de Alerta y Prevención de Inundaciones (Perú)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cinta superior de entorno demostrativo -->
+  <div class="demo-banner" role="region" aria-label="Aviso de entorno demostrativo">
+    <span class="status-dot"></span>
+    <span><strong>INUNDAALERTA · ENTORNO DEMOSTRATIVO:</strong> Datos referenciales inspirados en escenarios de SENAMHI, CENEPRED e INDECI en el Perú para fines de demostración.</span>
+  </div>
+
+  <!-- Navegación Superior -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#panel" class="brand" data-section="panel">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+            <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+            <path d="M12 3v6"/>
+            <path d="m9 6 3-3 3 3"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">INUNDAALERTA</span>
+          <span class="brand-tagline">Alerta Hidrológica · Perú (Demo)</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir o cerrar menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Secciones de INUNDAALERTA">
+        <button class="nav-btn active" data-section="panel">Panel Principal</button>
+        <button class="nav-btn" data-section="mapa">Mapa de Riesgo</button>
+        <button class="nav-btn" data-section="refugios">Rutas y Refugios</button>
+        <button class="nav-btn" data-section="reportar">Reportar Incidencia</button>
+        <button class="nav-btn" data-section="recomendaciones">Recomendaciones</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- =======================================================
+           1. PANEL PRINCIPAL
+      ======================================================== -->
+      <section id="panel" class="view-panel active" aria-labelledby="heading-panel">
+        <div class="hero-box">
+          <div class="hero-text">
+            <span class="pill pill-light">MONITOREO TERRITORIAL · PERÚ (DEMO)</span>
+            <h1 id="heading-panel">INUNDAALERTA: Prevención y Respuesta ante Inundaciones</h1>
+            <p>
+              Consulta el estado de alertas por cuenca y sector, visualiza zonas críticas y puntos seguros en Google Maps, ubica refugios temporales y registra incidencias ciudadanas en tiempo real.
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-light" data-jump="mapa">Abrir Mapa en Google Maps</button>
+              <button class="btn btn-ghost-light" data-jump="reportar">Reportar Incidencia</button>
+            </div>
+          </div>
+
+          <aside class="alert-card-status" aria-label="Estado general de alerta demostrativo">
+            <div class="alert-card-top">
+              <span class="indicator-amber"></span>
+              <span class="alert-code">BOLETÍN DEMOSTRATIVO</span>
+            </div>
+            <div class="alert-level-title">ALERTA NARANJA</div>
+            <p>Incremento estacional de precipitaciones en sierra central y norte; vigilancia en quebradas y riberas.</p>
+            <div class="alert-meta">
+              <span>Actualizado: <strong id="clock-display">--:--</strong></span>
+              <span class="tag-demo-inline">Datos Demo</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Galería visual de contexto real en el Perú -->
+        <div class="section-head">
+          <div>
+            <h2>Contexto Visual en Cuencas y Refugios del Perú</h2>
+            <p>Imágenes de referencia sobre vigilancia de cauces fluviales y atención temporal en emergencias.</p>
+          </div>
+          <span class="tag-demo-inline">Referencia Visual (Demo)</span>
+        </div>
+
+        <div class="visual-showcase">
+          <article class="visual-card">
+            <img
+              src="https://elcomercio.pe/resizer/VLquMW0cKfDC8v-N_2t7V1tDOlk=/980x528/smart/filters:format(jpeg):quality(75)/arc-anglerfish-arc2-prod-elcomercio.s3.amazonaws.com/public/E33IYYGYOZEYLMHXSRY7NDFOTU.jpg"
+              alt="Caudal elevado de río en el Perú durante temporada de lluvias intensas"
+              class="showcase-img"
+              data-fallback="river"
+            >
+            <div class="showcase-body">
+              <span class="badge badge-danger">Vigilancia de Cauces</span>
+              <h3>Cuencas y Riberas (Ej. Rímac / Lurín · Demo)</h3>
+              <p>Monitoreo preventivo ante crecidas de caudal, arrastre de sedimentos y vulnerabilidad de puentes y defensas.</p>
+            </div>
+          </article>
+
+          <article class="visual-card">
+            <img
+              src="https://portal.andina.pe/EDPfotografia3/Thumbnail/2017/03/20/000411036M.webp"
+              alt="Carpas de asistencia y refugio temporal instaladas ante emergencia por lluvias en el Perú"
+              class="showcase-img"
+              data-fallback="shelter"
+            >
+            <div class="showcase-body">
+              <span class="badge badge-success">Atención y Refugio</span>
+              <h3>Zonas de Acogida Temporal (Demo)</h3>
+              <p>Espacios habilitados en cotas seguras con asistencia básica, agua potable y organización comunitaria.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Resumen de Alertas -->
+        <div class="section-head">
+          <div>
+            <h2>Estado de Alertas y Resumen de Zonas Afectadas</h2>
+            <p>Indicadores demostrativos inspirados en escenarios de riesgo por lluvias y desbordes en el Perú.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card border-red">
+            <div class="stat-top">
+              <span>Riesgo Muy Alto</span>
+              <span class="badge badge-danger">Crítico</span>
+            </div>
+            <div class="stat-num">04 <small>Sectores (Demo)</small></div>
+            <p>Cauces y márgenes con desborde potencial o restricción vial en zonas bajas.</p>
+          </article>
+
+          <article class="stat-card border-amber">
+            <div class="stat-top">
+              <span>Riesgo Moderado</span>
+              <span class="badge badge-warning">Vigilancia</span>
+            </div>
+            <div class="stat-num">06 <small>Sectores (Demo)</small></div>
+            <p>Avenidas y pasos a desnivel con acumulación pluvial estimada entre 15 y 35 cm.</p>
+          </article>
+
+          <article class="stat-card border-green">
+            <div class="stat-top">
+              <span>Zonas Seguras</span>
+              <span class="badge badge-success">Estable</span>
+            </div>
+            <div class="stat-num">10 <small>Puntos (Demo)</small></div>
+            <p>Áreas elevadas y locales públicos habilitados fuera de zonas inundables.</p>
+          </article>
+        </div>
+
+        <!-- Tabla Resumen de Zonas Afectadas -->
+        <div class="card-panel">
+          <div class="panel-toolbar">
+            <div>
+              <h3>Resumen de Zonas Afectadas en el Perú (Datos Demostrativos)</h3>
+              <p class="subtext">Ejemplo ilustrativo de puntos críticos y zonas seguras en Lima Metropolitana y regiones.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" data-jump="mapa">Explorar en Google Maps →</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table-custom">
+              <thead>
+                <tr>
+                  <th>Zona / Sector (Demo)</th>
+                  <th>Departamento / Provincia</th>
+                  <th>Alerta</th>
+                  <th>Nivel Agua Est.</th>
+                  <th>Estado de Vías</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Margen del Río Rímac – Chosica / Ricardo Palma</strong></td>
+                  <td>Lima (Lima Este)</td>
+                  <td><span class="badge badge-danger">Riesgo Alto</span></td>
+                  <td>55 cm</td>
+                  <td>Restricción parcial</td>
+                </tr>
+                <tr>
+                  <td><strong>Corredor Río Chillón – Puente Trapiche</strong></td>
+                  <td>Lima (Lima Norte)</td>
+                  <td><span class="badge badge-warning">Moderado</span></td>
+                  <td>25 cm</td>
+                  <td>Tránsito lento</td>
+                </tr>
+                <tr>
+                  <td><strong>Cuenca Baja del Río Piura – Bajo Piura</strong></td>
+                  <td>Piura</td>
+                  <td><span class="badge badge-danger">Riesgo Alto</span></td>
+                  <td>60 cm</td>
+                  <td>Desvíos habilitados</td>
+                </tr>
+                <tr>
+                  <td><strong>Zona Alta Villa El Salvador / Lomas</strong></td>
+                  <td>Lima (Lima Sur)</td>
+                  <td><span class="badge badge-success">Zona Segura</span></td>
+                  <td>0 cm</td>
+                  <td>Operativa</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2. MAPA DE RIESGO (CON GOOGLE MAPS REAL)
+      ======================================================== -->
+      <section id="mapa" class="view-panel" aria-labelledby="heading-mapa">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-mapa">Mapa de Riesgo con Google Maps (INUNDAALERTA · Demo)</h2>
+            <p>Visualiza el entorno geográfico real en Google Maps y selecciona una zona demostrativa para revisar riesgo, seguridad e incidencias.</p>
+          </div>
+        </div>
+
+        <!-- Selector rápido de ubicación real en Google Maps -->
+        <div class="zone-selector-bar" role="group" aria-label="Seleccionar zona en Google Maps">
+          <button class="zone-chip active" data-zone="rimac">Río Rímac – Centro / Chosica (Riesgo)</button>
+          <button class="zone-chip" data-zone="lima_sur">Lima Sur – Villa El Salvador (Zona Segura)</button>
+          <button class="zone-chip" data-zone="piura">Valle del Río Piura (Incidencia / Riesgo)</button>
+          <button class="zone-chip" data-zone="chillon">Río Chillón – Lima Norte (Incidencia)</button>
+        </div>
+
+        <div class="map-grid">
+          <div class="gmap-wrapper">
+            <div class="gmap-header-tag">
+              <span>GOOGLE MAPS REAL · CAPA DEMOSTRATIVA INUNDAALERTA</span>
+            </div>
+            <iframe
+              id="google-map-frame"
+              title="Mapa de Google Maps para INUNDAALERTA"
+              src="https://maps.google.com/maps?q=Rio+Rimac+Lima+Peru&t=m&z=12&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <aside class="card-panel map-info-card" aria-live="polite">
+            <span class="pill">FICHA DE ZONA (DATOS DEMO)</span>
+            <h3 id="map-zone-title">Río Rímac – Tramo Centro / Chosica</h3>
+            <div id="map-zone-badge" class="badge-spacing">
+              <span class="badge badge-danger">Zona de Riesgo Alto</span>
+            </div>
+
+            <p id="map-zone-desc" class="zone-desc">
+              Zona de monitoreo demostrativo en la cuenca del río Rímac. ante lluvias intensas en la parte alta, se vigila el incremento de caudal, desbordes en márgenes estrechas y activación de quebradas.
+            </p>
+
+            <div class="zone-metrics">
+              <div class="metric-box">
+                <span>Clasificación</span>
+                <strong id="map-zone-type">Riesgo Hidrológico</strong>
+              </div>
+              <div class="metric-box">
+                <span>Zona Segura Cercana</span>
+                <strong id="map-zone-safe">Cotas altas / Coliseos</strong>
+              </div>
+            </div>
+
+            <div class="zone-incident-box">
+              <h4>Incidencia Registrada (Demo)</h4>
+              <p id="map-zone-incident">Incremento de turbidez y caudal; vigilancia preventiva en ribera y accesos a puentes.</p>
+            </div>
+
+            <a id="map-external-link" href="https://www.google.com/maps/search/?api=1&query=Rio+Rimac+Lima+Peru" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+              Abrir ubicación en Google Maps ↗
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3. RUTAS Y REFUGIOS
+      ======================================================== -->
+      <section id="refugios" class="view-panel" aria-labelledby="heading-refugios">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-refugios">Rutas de Evacuación y Refugios Habilitados</h2>
+            <p>Puntos de refugio demostrativos en el Perú, condiciones de habilitación y orientación ciudadana.</p>
+          </div>
+        </div>
+
+        <div class="shelters-grid" id="shelters-list">
+          <!-- Renderizado por script.js -->
+        </div>
+
+        <div class="card-panel guide-box">
+          <h3>Orientación Ciudadana para Evacuación y Refugio (Demo)</h3>
+          <div class="two-col">
+            <div>
+              <h4>Rutas y Desplazamiento Seguro</h4>
+              <ul class="bullet-list">
+                <li><strong>Evita cauces y quebradas:</strong> Aléjate de riberas, torrenteras y pasos a desnivel inundados.</li>
+                <li><strong>Busca zonas altas:</strong> Dirígete hacia terrenos elevados, complejos deportivos o locales habilitados por Defensa Civil.</li>
+                <li><strong>Rutas peatonales:</strong> Usa vías despejadas y no cruces corrientes de agua con fuerza.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Qué Llevar y Cómo Actuar</h4>
+              <ul class="bullet-list">
+                <li><strong>Mochila de emergencia:</strong> Agua segura, alimentos no perecibles, linterna, radio portátil, abrigo y botiquín.</li>
+                <li><strong>Documentos protegidos:</strong> Guarda DNI y documentos importantes en bolsas plásticas selladas.</li>
+                <li><strong>Apoyo prioritario:</strong> Acompaña a niños, adultos mayores y personas con movilidad reducida.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           4. REPORTAR INCIDENCIA
+      ======================================================== -->
+      <section id="reportar" class="view-panel" aria-labelledby="heading-reportar">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-reportar">Reportar Incidencia de Inundación</h2>
+            <p>Registra una inundación o aniego con ubicación y descripción (simulación local con confirmación visual).</p>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <form class="card-panel" id="report-form" novalidate>
+            <div class="form-group">
+              <label for="input-location">Ubicación del Incidente *</label>
+              <input type="text" id="input-location" placeholder="Ej. Av. Pachacútec cdra. 25, Villa El Salvador, Lima (Demo)" required>
+              <span class="field-error" id="err-location"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-severity">Gravedad Estimada *</label>
+              <select id="input-severity" required>
+                <option value="">Selecciona un nivel...</option>
+                <option value="Leve">Leve (Encharcamiento en vereda o calzada)</option>
+                <option value="Moderado">Moderado (Anegamiento que dificulta el paso)</option>
+                <option value="Grave">Grave (Inundación en viviendas o desborde)</option>
+              </select>
+              <span class="field-error" id="err-severity"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-description">Descripción del Incidente *</label>
+              <textarea id="input-description" rows="4" placeholder="Describe nivel de agua, drenajes obstruidos, calles afectadas o situación observada..." required></textarea>
+              <span class="field-error" id="err-description"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Registrar Incidencia</button>
+
+            <!-- Confirmación visual del registro -->
+            <div id="confirmation-box" class="confirmation-banner hidden" role="status" aria-live="polite">
+              <span class="check-circle">✓</span>
+              <div>
+                <strong>¡Incidencia registrada con éxito!</strong>
+                <p id="confirmation-detail">El registro demostrativo se agregó al listado de incidencias recientes.</p>
+              </div>
+            </div>
+          </form>
+
+          <div class="card-panel">
+            <div class="panel-toolbar">
+              <div>
+                <h3>Incidencias Registradas (Demo)</h3>
+                <p class="subtext">Historial demostrativo y reportes añadidos en esta sesión.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-reset-reports">Restablecer</button>
+            </div>
+            <div id="incidents-feed" class="incidents-feed">
+              <!-- Renderizado por script.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           5. RECOMENDACIONES
+      ======================================================== -->
+      <section id="recomendaciones" class="view-panel" aria-labelledby="heading-recomendaciones">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-recomendaciones">Recomendaciones de Prevención y Seguridad</h2>
+            <p>Medidas esenciales antes, durante y después de una inundación en el Perú.</p>
+          </div>
+        </div>
+
+        <div class="advice-grid">
+          <article class="card-panel advice-box">
+            <span class="step-tag">ANTES</span>
+            <h3>Prevención y Preparación</h3>
+            <ul class="bullet-list">
+              <li>Identifica si tu vivienda está cerca de ríos, quebradas o zonas de acumulación de agua.</li>
+              <li>Limpia techos, canaletas y desagües; no arrojes basura en canales ni cunetas.</li>
+              <li>Ten lista tu mochila para emergencias y acuerda un punto de encuentro en zona alta.</li>
+              <li>Sigue los avisos oficiales de SENAMHI, CENEPRED e INDECI.</li>
+            </ul>
+          </article>
+
+          <article class="card-panel advice-box advice-accent">
+            <span class="step-tag">DURANTE</span>
+            <h3>Seguridad en la Emergencia</h3>
+            <ul class="bullet-list">
+              <li>Corta la energía eléctrica y cierra llaves de gas y agua si ingresa agua a la vivienda.</li>
+              <li>Evacúa hacia zonas elevadas o refugios habilitados sin demora.</li>
+              <li>Nunca cruces a pie ni en vehículo calles o corrientes inundadas.</li>
+              <li>Mantente alejado de cables caídos, postes y estructuras debilitadas.</li>
+            </ul>
+          </article>
+
+          <article class="card-panel advice-box">
+            <span class="step-tag">DESPUÉS</span>
+            <h3>Retorno y Cuidado Sanitario</h3>
+            <ul class="bullet-list">
+              <li>Regresa solo cuando sea seguro y revisa posibles daños en muros, techos o bases.</li>
+              <li>No conectes la electricidad hasta verificar que instalaciones y equipos estén secos.</li>
+              <li>Evita el contacto directo con agua estancada y desinfecta áreas afectadas.</li>
+              <li>Reporta emergencias o riesgos estructurales a las autoridades locales.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>INUNDAALERTA</strong> · Sistema Web de Monitoreo y Prevención de Inundaciones (Perú)
+      </div>
+      <div class="footer-sub">
+        Información demostrativa con fines informativos · Compatible con PC, Tablet y Celular
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
